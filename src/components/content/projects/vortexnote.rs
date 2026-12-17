@@ -7,7 +7,7 @@ pub fn vortexnote() -> Html
     html!
     {
         <ProjectPage
-            title="VortexNote"
+            title="Vortex Platform"
             tagline="File management platform with AI-powered document search"
             description="A full-stack file management system for organizing projects and documents. Each project supports multiple notes and documents with upload, download, tagging, and cross-referencing. Features a real-time dashboard with project and activity overview, notification streaming, and an text embedding service for semantic content search across all documents and most important of all you can collaborate with fellow users on projects." 
             tools={vec![
@@ -26,7 +26,7 @@ pub fn vortexnote() -> Html
                 "Reverse-proxy gateway written in Go".to_string(),
                 "Asynchronous background processing with RabbitMQ".to_string(),
             ]}
-            github_url="https://github.com/vortex-mk"
+            github_url="https://github.com/vortex-mk/vortex-platform"
         />
     }
 }

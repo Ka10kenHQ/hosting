@@ -1,11 +1,11 @@
 use crate::components::{
     content::{
         projects::{
-            floating_point_unit::FloatingPointUnit, llm_debate::LlmDebate,
+            campus::Campus, floating_point_unit::FloatingPointUnit, llm_debate::LlmDebate,
             only_vim::OnlyVim, ragtrace::Ragtrace, vortexnote::Vortexnote,
             watchclean::Watchclean,
         },
-        readme::Readme,
+        readme::{ProjectList, Readme},
         thesis::Thesis,
     },
     page::Page,
@@ -24,6 +24,8 @@ pub enum Route
     Readme,
     #[at("/hosting/blog/:id")]
     Blog { id: String },
+    #[at("/hosting/projects")]
+    Projects,
     #[at("/hosting/project/:name")]
     Project { name: String },
     #[at("/hosting/thesis")]
@@ -43,7 +45,10 @@ pub fn switch(route: Route) -> Html
 
         Route::Thesis => html! { <Page> <Thesis /> </Page> },
 
+        Route::Projects => html! { <Page> <div class="readme-container"> <ProjectList /> </div> </Page> },
+
         Route::Project { name } => match name.as_str() {
+            "campus" => html! { <Page> <Campus /> </Page> },
             "floating_point_unit" => html! { <Page> <FloatingPointUnit/> </Page> },
             "vortexnote" => html! { <Page> <Vortexnote /> </Page> },
             "watchclean" => html! { <Page> <Watchclean /> </Page> },

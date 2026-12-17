@@ -15,8 +15,9 @@ pub struct ProjectPageProps {
 #[function_component(ProjectPage)]
 pub fn project_page(props: &ProjectPageProps) -> Html {
     let projects = [
+        ("campus", "Campus"),
         ("floating_point_unit", "Floating Point Unit"),
-        ("vortexnote", "VortexNote"),
+        ("vortexnote", "Vortex Platform"),
         ("llm_debate", "LLM Debate"),
         ("ragtrace", "RAGTrace"),
         ("watchclean", "watchclean.tv"),
@@ -28,6 +29,18 @@ pub fn project_page(props: &ProjectPageProps) -> Html {
             <header class="project-hero">
                 <h1 class="project-title">{&props.title}</h1>
                 <p class="project-tagline">{&props.tagline}</p>
+                <div class="project-meta">
+                    <a href={props.github_url.clone()} target="_blank" class="github-cta" rel="noopener noreferrer">
+                        {"View on GitHub"}
+                    </a>
+                    <div class="tech-badges">
+                        {props.tools.iter().map(|tech| {
+                            html! {
+                                <span class="tech-badge">{tech}</span>
+                            }
+                        }).collect::<Html>()}
+                    </div>
+                </div>
             </header>
 
             <nav class="project-switcher" aria-label="Browse projects">
@@ -52,38 +65,18 @@ pub fn project_page(props: &ProjectPageProps) -> Html {
                 <p class="project-description">{&props.description}</p>
             </section>
 
-            <section class="project-details-grid">
-                <section class="project-section">
-                    <div class="project-section__label">{"Repository"}</div>
-                    <a href={props.github_url.clone()} target="_blank" class="github-cta" rel="noopener noreferrer">
-                        {"View on GitHub"}
-                    </a>
-                </section>
-
-                <section class="project-section">
-                    <div class="project-section__label">{"Tools"}</div>
-                    <div class="tech-badges">
-                        {props.tools.iter().map(|tech| {
-                            html! {
-                                <span class="tech-badge">{tech}</span>
-                            }
-                        }).collect::<Html>()}
-                    </div>
-                </section>
-
-                <section class="project-section">
-                    <div class="project-section__label">{"Features"}</div>
-                    <ul class="feature-list">
-                        {props.features.iter().map(|feature| {
-                            html! {
-                                <li class="feature-item">
-                                    <span class="feature-bullet">{"→"}</span>
-                                    <span>{feature}</span>
-                                </li>
-                            }
-                        }).collect::<Html>()}
-                    </ul>
-                </section>
+            <section class="project-section">
+                <div class="project-section__label">{"Features"}</div>
+                <ul class="feature-list">
+                    {props.features.iter().map(|feature| {
+                        html! {
+                            <li class="feature-item">
+                                <span class="feature-bullet">{"→"}</span>
+                                <span>{feature}</span>
+                            </li>
+                        }
+                    }).collect::<Html>()}
+                </ul>
             </section>
         </div>
     }

@@ -15,7 +15,7 @@ pub fn app() -> Html {
 
                 <nav class="site-nav" aria-label="Primary navigation">
                     <Link<Route> to={Route::Home}>{"About"}</Link<Route>>
-                    <Link<Route> to={Route::Project { name: "vortexnote".to_string() }}>{"Projects"}</Link<Route>>
+                    <Link<Route> to={Route::Projects}>{"Projects"}</Link<Route>>
                     <a href="https://github.com/Ka10ken1" target="_blank" rel="noopener noreferrer">{"GitHub"}</a>
                 </nav>
 

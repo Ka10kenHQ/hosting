@@ -2,6 +2,96 @@ use crate::routes::Route;
 use yew::{function_component, html, Html};
 use yew_router::prelude::Link;
 
+#[function_component(ProjectList)]
+pub fn project_list() -> Html {
+    html! {
+            <section class="library-section">
+
+                <div class="section-heading">
+                    <p class="eyebrow">{"Library"}</p>
+                    <h2>{"Projects"}</h2>
+                </div>
+
+                <div class="project-table">
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "campus".to_string() }}>
+                        <span class="project-name">{"Campus"}</span>
+                        <span>{"Student networking and study app"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{".NET"}</span>
+                            <span class="tech-badge">{"PostgreSQL"}</span>
+                            <span class="tech-badge">{"RabbitMQ"}</span>
+                            <span class="tech-badge">{"SignalR"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "floating_point_unit".to_string() }}>
+                        <span class="project-name">{"Floating Point Unit"}</span>
+                        <span>{"IEEE 754 floating-point arithmetic unit"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"SystemVerilog"}</span>
+                            <span class="tech-badge">{"Rust"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "vortexnote".to_string() }}>
+                        <span class="project-name">{"Vortex Platform"}</span>
+                        <span>{"File management platform with AI-powered document search"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"Rust"}</span>
+                            <span class="tech-badge">{"Go"}</span>
+                            <span class="tech-badge">{"Python"}</span>
+                            <span class="tech-badge">{"Svelte"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "llm_debate".to_string() }}>
+                        <span class="project-name">{"LLM Debate"}</span>
+                        <span>{"Multi-agent debate system for better reasoning"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"Python"}</span>
+                            <span class="tech-badge">{"Multi-agent"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "ragtrace".to_string() }}>
+                        <span class="project-name">{"RAGTrace"}</span>
+                        <span>{"Different RAG approach analysis visualization and diagnostics"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"Python"}</span>
+                            <span class="tech-badge">{"RAG"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "watchclean".to_string() }}>
+                        <span class="project-name">{"watchclean.tv"}</span>
+                        <span>{"Local media collection manager"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"Go"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                    <Link<Route> classes="project-row" to={Route::Project { name: "only_vim".to_string() }}>
+                        <span class="project-name">{"OnlyVim"}</span>
+                        <span>{"Minimal Neovim distribution"}</span>
+                        <span class="tech-badges">
+                            <span class="tech-badge">{"Lua"}</span>
+                            <span class="tech-badge">{"Neovim"}</span>
+                        </span>
+    <span class="project-arrow" aria-hidden="true">{"→"}</span>
+                    </Link<Route>>
+
+                </div>
+            </section>
+    }
+}
+
 #[function_component(Readme)]
 pub fn readme() -> Html {
     html! {
@@ -10,27 +100,14 @@ pub fn readme() -> Html {
             <section class="hero">
                 <h2>{"Hi, I'm Mate Kopaliani"}</h2>
                 <p class="hero-copy">
-                    {"Computer Science graduate and software engineer (give or take :). building back-end systems, \
-                    AI tools, developer tooling, and low-level stuff"}
+                    {"Computer Science graduate and software engineer building back-end systems with AI integration, \
+                    such as RAG and agents. I also enjoy terminal-centered workflows, system design experiments and low-level work."}
                 </p>
                 <div class="hero-actions">
                     <a class="button-secondary" href="https://github.com/Ka10ken1" target="_blank">{"GitHub"}</a>
+                    <a class="button-secondary" href="https://www.linkedin.com/in/mate-kopaliani-8838a7277" target="_blank">{"LinkedIn"}</a>
+                    <a class="button-secondary" href="mailto:matekopaliani12@gmail.com">{"Email"}</a>
                 </div>
-            </section>
-
-            <section class="dashboard-grid" aria-label="Overview">
-                <article class="info-card intro-card">
-                    <div class="card-label">{"Profile"}</div>
-                    <h2>{"About"}</h2>
-                    <p>
-                        {"I'm 20 years old and I enjoy building terminal-centered workflows, \
-                        system design experiments, and practical AI/ML projects."}
-                    </p>
-                    <div class="quick-links">
-                        <a href="https://www.linkedin.com/in/mate-kopaliani-8838a7277" target="_blank">{"LinkedIn"}</a>
-                        <a href="mailto:matekopaliani12@gmail.com">{"Email"}</a>
-                    </div>
-                </article>
             </section>
 
             <section class="resume-section" aria-label="Background">
@@ -44,10 +121,12 @@ pub fn readme() -> Html {
                             <span class="resume-entry__title">{"Software Engineer"}</span>
                             <span class="resume-entry__org">
                                 <a href="https://www.cvcertified.com/" target="_blank" rel="noopener noreferrer">{"Collision Vision"}</a>
+                                {" · Aug 2025 – Present"}
                             </span>
                         </div>
                         <p class="resume-entry__summary">
-                            {"Working on back-end systems and production software with a focus on practical tooling, and real-world product constraints."}
+                            {"Building back-end services for an automotive certification platform in .NET. I also develop its live AI chatbot, \
+                            largely on my own, which guides users through the site, answers questions about tools and performs actions such as scheduling."}
                         </p>
                     </article>
 
@@ -56,6 +135,7 @@ pub fn readme() -> Html {
                             <span class="resume-entry__title">{"Back-end Engineering Intern"}</span>
                             <span class="resume-entry__org">
                                 <a href="https://api24.ge" target="_blank" rel="noopener noreferrer">{"api24.ge"}</a>
+                                {" · Mar 2025 – Aug 2025"}
                             </span>
                         </div>
                         <p class="resume-entry__summary">
@@ -68,6 +148,7 @@ pub fn readme() -> Html {
                             <span class="resume-entry__title">{"Linear Algebra Student Tutor"}</span>
                             <span class="resume-entry__org">
                                 <a href="https://kiu.edu.ge" target="_blank" rel="noopener noreferrer">{"Kutaisi International University"}</a>
+                                {" · Sep 2024 – Jan 2025"}
                             </span>
                         </div>
                         <p class="resume-entry__summary">
@@ -76,6 +157,8 @@ pub fn readme() -> Html {
                     </article>
                 </div>
             </section>
+
+            <ProjectList />
 
             <section class="resume-section" aria-label="Education">
                 <div class="section-heading">
@@ -131,48 +214,6 @@ pub fn readme() -> Html {
                             <a href="/hosting/thesis.pdf" download="thesis.pdf">{"Download thesis"}</a>
                         </div>
                     </article>
-                </div>
-            </section>
-
-            <section class="library-section">
-
-                <div class="section-heading">
-                    <p class="eyebrow">{"Library"}</p>
-                    <h2>{"Projects"}</h2>
-                </div>
-
-                <div class="project-table">
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "floating_point_unit".to_string() }}>
-                        <span class="project-name">{"Floating Point Unit"}</span>
-                        <span>{"IEEE 754 floating-point arithmetic unit"}</span>
-                    </Link<Route>>
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "vortexnote".to_string() }}>
-                        <span class="project-name">{"VortexNote"}</span>
-                        <span>{"File management platform with AI-powered document search"}</span>
-                    </Link<Route>>
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "llm_debate".to_string() }}>
-                        <span class="project-name">{"LLM Debate"}</span>
-                        <span>{"Multi-agent debate system for better reasoning"}</span>
-                    </Link<Route>>
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "ragtrace".to_string() }}>
-                        <span class="project-name">{"RAGTrace"}</span>
-                        <span>{"Different RAG approach analysis visualization and diagnostics"}</span>
-                    </Link<Route>>
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "watchclean".to_string() }}>
-                        <span class="project-name">{"watchclean.tv"}</span>
-                        <span>{"Local media collection manager"}</span>
-                    </Link<Route>>
-
-                    <Link<Route> classes="project-row" to={Route::Project { name: "only_vim".to_string() }}>
-                        <span class="project-name">{"OnlyVim"}</span>
-                        <span>{"Minimal Neovim distribution"}</span>
-                    </Link<Route>>
-
                 </div>
             </section>
         </div>
